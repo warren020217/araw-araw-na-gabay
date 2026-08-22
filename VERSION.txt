@@ -1,0 +1,10 @@
+Araw-Araw na Gabay v1.4
+365-day Filipino devotional PWA
+Updated visual identity with new logo and app icons
+30 WebP nature backgrounds with daily rotation
+Day-based background mapping independent of content.json paths
+KJV Scripture references with DailyBible.ca retrieval and device caching
+365 Filipino reflections, prayers and practical actions
+12 zodiac signs for reflection and entertainment
+Previous/Next navigation, calendar, saved readings, progress, search and sharing
+Network-first shell updates with a new v1.4 service-worker cache

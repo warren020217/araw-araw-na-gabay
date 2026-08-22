@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b3a2a"/>
+    <stop offset="0.58" stop-color="#0b5a43"/>
+    <stop offset="1" stop-color="#062218"/>
+  </linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f7d66a"/>
+    <stop offset="1" stop-color="#e99b3c"/>
+  </linearGradient>
+  <linearGradient id="book" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff8dc"/>
+    <stop offset="1" stop-color="#d9c77c"/>
+  </linearGradient>
+</defs>
+<rect x="28" y="28" width="968" height="968" rx="220" fill="url(#bg)"/>
+<circle cx="512" cy="360" r="150" fill="url(#sky)" opacity=".96"/>
+<!-- mountain -->
+<path d="M95 610 L300 365 L390 475 L515 265 L730 610 Z" fill="#123f34"/>
+<path d="M390 475 L515 265 L590 365 L530 340 L470 410 Z" fill="#e6e1c8" opacity=".9"/>
+<path d="M190 610 L355 440 L455 610 Z" fill="#0b2d25"/>
+<path d="M575 610 L745 405 L930 610 Z" fill="#0b2d25"/>
+<!-- cross -->
+<rect x="492" y="182" width="40" height="230" rx="12" fill="#fff9df"/>
+<rect x="440" y="245" width="145" height="40" rx="12" fill="#fff9df"/>
+<!-- open book -->
+<path d="M150 690 Q315 625 500 715 L500 900 Q315 810 150 875 Z" fill="url(#book)" stroke="#a98f46" stroke-width="10"/>
+<path d="M500 715 Q690 625 874 690 L874 875 Q690 810 500 900 Z" fill="url(#book)" stroke="#a98f46" stroke-width="10"/>
+<path d="M500 715 L500 900" stroke="#9c833d" stroke-width="10"/>
+<path d="M195 730 Q320 700 450 750 M195 775 Q320 745 450 795 M550 750 Q680 700 825 730 M550 795 Q680 745 825 775" fill="none" stroke="#b29b58" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+<!-- dove -->
+<path d="M720 190 C770 135 825 142 858 185 C830 178 810 190 800 214 C785 248 745 258 708 240 C730 226 738 207 720 190 Z" fill="#fff"/>
+<path d="M755 218 C788 205 820 210 848 232 C816 238 786 249 758 268 C768 247 767 234 755 218 Z" fill="#f4f0da"/>
+<!-- leaf -->
+<path d="M112 905 C165 842 220 835 254 845 C239 896 195 925 138 930 Z" fill="#8bc34a"/>
+<path d="M132 918 C170 895 200 872 231 849" stroke="#244b2d" stroke-width="8" fill="none"/>
+<text x="512" y="955" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="58" fill="#fff7d6">ARAW-ARAW NA GABAY</text>
+</svg>
