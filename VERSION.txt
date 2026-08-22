@@ -1,4 +1,2 @@
-Araw-Araw na Gabay v2.0 Final Rebuild
-Responsive desktop + mobile + PWA
-Vector HD backgrounds + matching logo/icon
-365-day devotional data
+Araw-Araw na Gabay
+REFERENCE FINAL 2.1
