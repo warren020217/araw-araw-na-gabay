@@ -1,93 +1,60 @@
 <!doctype html>
-<html lang="fil">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b3a2a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="description" content="Araw-Araw na Gabay, isang 365-day Filipino devotional app.">
+<meta name="theme-color" content="#061a14">
+<meta name="description" content="Araw-Araw na Gabay, 365-day Filipino devotional app.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/favicon-64.png" type="image/png">
-<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-192.svg">
+<link rel="stylesheet" href="style.css">
 <title>Araw-Araw na Gabay</title>
-<link rel="stylesheet" href="style.css?v=1.4">
 </head>
 <body>
-<div id="bg"></div><div id="shade"></div>
+<div id="bg" class="background"></div><div class="shade"></div>
 <header class="topbar">
-  <div class="brand-wrap"><img class="brand-logo" src="icons/brand-mark.svg" alt="Araw-Araw na Gabay logo"><div><div class="brand">Araw-Araw na Gabay</div><div class="tagline">Salita ng Diyos • Gabay sa Buhay • Pag-asa • v1.4</div></div></div>
-  <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+  <div class="brand"><img src="assets/icons/logo.svg" alt="Araw-Araw na Gabay"><div><strong>Araw-Araw na Gabay</strong><span>Salita ng Diyos · Gabay sa Buhay · Pag-asa</span></div></div>
+  <div class="top-actions"><button id="installBtn" class="gold hidden">Install</button><button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button></div>
 </header>
-<div id="drawer" class="drawer">
-  <button data-page="home">🏠 Home</button><button data-page="saved">❤️ Saved</button><button data-page="calendar">📅 Calendar</button><button data-page="progress">📖 Progress</button><button data-page="about">ℹ️ About</button>
-</div>
-
-<main id="homePage">
-<section class="hero">
-  <div class="eyebrow">TODAY • <span id="dateText"></span></div>
-  <h1 id="greeting">Magandang araw.</h1>
-  <p class="nature">🌿 <span id="natureText"></span></p>
+<aside id="drawer" class="drawer">
+  <button data-page="home">🏠 Home</button><button data-page="saved">🔖 Saved</button><button data-page="calendar">📅 Calendar</button><button data-page="progress">📈 Your Journey</button><button data-page="about">ℹ️ About</button>
+</aside>
+<main>
+<section id="homePage">
+  <div class="hero">
+    <div class="eyebrow">TODAY · <span id="dateText"></span></div>
+    <h1 id="greeting">Magandang araw.</h1>
+    <div class="theme-line">🌿 <span id="natureText"></span></div>
+  </div>
+  <div class="layout">
+    <div class="primary">
+      <article class="card scripture">
+        <div class="card-head"><b>📖 Today's Word</b><span id="themeLabel"></span></div>
+        <small id="dayLabel"></small><h2 id="verseRef">Loading...</h2><div id="verseText" class="verse">Loading...</div>
+        <div class="source">King James Version · historic English translation first published in 1611.</div>
+        <div class="actions"><button id="prevBtn">← Previous</button><button id="nextBtn">Next →</button><button id="favBtn">♡ Save Verse</button><button id="shareBtn">↗ Share</button></div>
+      </article>
+      <article class="card"><div class="card-head"><b>🇵🇭 Para sa Araw na Ito</b></div><p id="reflection"></p></article>
+      <article class="mini-grid">
+        <div class="card mini"><b>🙏 Panalangin</b><p id="prayer"></p></div>
+        <div class="card mini"><b>✅ Praktikal na Gawain</b><p id="action"></p></div>
+      </article>
+    </div>
+    <div class="side">
+      <article class="card journey"><div class="card-head"><b>🌱 Your Journey</b><span id="progressText">0/365</span></div><div class="progressbar"><i id="progressBar"></i></div><div class="journey-row"><span id="progressPct">0%</span><span>🔥 <b id="streak">0</b> day streak</span></div></article>
+      <article class="card horoscope"><div class="card-head"><b>🔮 Horoscope</b><span>Reflection only</span></div><div id="zodiacPicker" class="zodiac-picker"></div><div id="horoscopeBody"></div></article>
+      <article class="card tools"><div class="card-head"><b>✨ Quick Access</b></div><div class="tool-grid"><button data-nav="bible">📖<span>Bible</span></button><button data-nav="horoscope">🔮<span>Horoscope</span></button><button data-nav="calendar">📅<span>Calendar</span></button><button data-page="saved">🔖<span>Saved</span></button></div></article>
+    </div>
+  </div>
+  <article class="card day-picker"><div class="card-head"><b>📅 Choose a Day</b></div><input id="datePicker" type="date"><button id="todayBtn" class="secondary">Return to Today</button></article>
 </section>
-
-<section class="card scripture">
-  <div class="section-title">📖 Today's Word</div>
-  <div class="meta-row"><span id="dayLabel">Day 1 of 365</span><span id="themeLabel">Faith</span></div>
-  <div class="verse-ref" id="verseRef">Loading...</div>
-  <blockquote id="verseText">Kinukuha ang KJV text...</blockquote>
-  <div class="source">King James Version, historic English translation first published in 1611.</div>
-  <div class="controls"><button id="prevBtn" class="secondary">← Previous</button><button id="nextBtn" class="secondary">Next →</button></div>
-  <div class="controls"><button id="favBtn" class="secondary">♡ Save Verse</button><button id="shareBtn" class="secondary">↗ Share</button></div>
-</section>
-
-<section class="card">
-  <div class="section-title">🇵🇭 Para sa Araw na Ito</div>
-  <p id="reflection"></p>
-</section>
-
-<section class="card">
-  <div class="section-title">🙏 Panalangin</div>
-  <p id="prayer"></p>
-</section>
-
-<section class="card">
-  <div class="section-title">👣 Gawin Ngayon</div>
-  <p id="action"></p>
-  <button id="markBtn" class="primary">✓ Mark as Read</button>
-</section>
-
-<section class="card horoscope">
-  <div class="section-title">🔮 Today's Horoscope</div>
-  <div id="zodiacPicker" class="zodiac-picker"></div>
-  <div id="horoscopeBody"></div>
-  <div class="notice">Ang horoscope ay para sa pagninilay at libangan. Hindi ito garantiya ng mangyayari sa hinaharap at hindi ito kapalit ng payo mula sa mga propesyonal.</div>
-</section>
-
-<section class="card">
-  <div class="section-title">📅 Choose a Day</div>
-  <input id="datePicker" type="date">
-  <button id="todayBtn" class="secondary wide">Return to Today</button>
-</section>
-
-<section class="card">
-  <div class="section-title">🔎 Search</div>
-  <input id="searchBox" type="search" placeholder="Search verse, theme, or reflection">
-  <div id="searchResults"></div>
-</section>
+<section id="savedPage" class="hidden page"><h2>🔖 Saved Devotionals</h2><div id="savedList"></div></section>
+<section id="calendarPage" class="hidden page"><h2>📅 Calendar</h2><div id="calendar" class="card"></div></section>
+<section id="progressPage" class="hidden page"><h2>📈 Your Journey</h2><div id="progress"></div></section>
+<section id="aboutPage" class="hidden page"><h2>ℹ️ About</h2><div class="card"><p><b>Araw-Araw na Gabay</b> is a 365-day devotional experience built for daily reflection, Scripture reading, prayer, and practical action.</p><p>Designed to work on desktop, tablet, and mobile. Backgrounds are local SVG artwork, so they remain sharp at any screen size and continue working offline.</p></div></section>
 </main>
-
-<section id="savedPage" class="page hidden"><div class="page-title">❤️ Saved Devotionals</div><div id="savedList"></div></section>
-<section id="calendarPage" class="page hidden"><div class="page-title">📅 Calendar</div><div id="calendar"></div></section>
-<section id="progressPage" class="page hidden"><div class="page-title">📖 Reading Progress</div><div id="progress"></div></section>
-<section id="aboutPage" class="page hidden"><div class="page-title">ℹ️ About</div><div class="card"><h2>Araw-Araw na Gabay</h2><p>Isang 365-day Filipino devotional application designed around Scripture, daily reflection, prayer, practical action, and personal reflection.</p><p class="about-small">Bible translation: King James Version, first published in 1611. The KJV is a historic English translation. It is not the original first-century manuscripts.</p><p class="about-small">KJV text is retrieved from the DailyBible.ca KJV API and cached on the device after it is viewed. Reference selection follows a curated 365-day KJV verse archive, with Filipino applications written for everyday life.</p></div></section>
-
 <nav class="bottom-nav">
-<button data-nav="home">🏠<span>Home</span></button>
-<button data-nav="bible">📖<span>Bible</span></button>
-<button data-nav="horoscope">🔮<span>Horoscope</span></button>
-<button data-nav="calendar">📅<span>Calendar</span></button>
+<button data-nav="home">🏠<span>Home</span></button><button data-nav="bible">📖<span>Bible</span></button><button data-nav="horoscope">🔮<span>Horoscope</span></button><button data-nav="calendar">📅<span>Calendar</span></button>
 </nav>
-<button id="installBtn" class="install hidden">Install App</button>
-<script src="app.js?v=1.4"></script>
+<script src="app.js"></script>
 </body></html>
